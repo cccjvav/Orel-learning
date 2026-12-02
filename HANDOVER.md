@@ -163,3 +163,10 @@ The learner said the recent lessons "jump into" formulas and that terms such as 
 Learner answered the Lesson 06 checks: (1) argmin is B — correct; (2) hat = estimated, B = café — correct; (3) N_3(B) = 3 — correct but said with uncertainty; (4) "because we have not decided what to do yet" — close, need to sharpen: at the moment of choosing round t, round t has not been played, so its loss is not yet observed; N_{t-1} counts rounds 1..t−1. The issue is unavailability of the outcome, not merely an undecided action.
 
 Continued in chat with Σ (index and limits, worked sum), Δ(a) = μ(a) − μ(a*) as a true-mean gap (large gap easy, small gap hard, not known to learner), √, and ln (slow growth; ln 10 ≈ 2.303, ln 1000 ≈ 6.908). Pending checks: (a) Σ_{t=1}^3 ℓ_{t,B} = 0.9; (b) Δ(B) = 0.3 given μ(A)=0.2, μ(B)=0.5; (c) t grows faster than ln t. No answer yet. Keep defining symbols before use; learner is engaging well with short, concrete checks.
+
+
+### Notation pause completed; LCB arithmetic resumed
+
+All three remaining checks were answered correctly: Σ_{t=1}^3 ℓ_{t,B} = 0.9; Δ(B) = 0.3; t grows faster than ln t. The learner can now *read* the notation, though not yet fluently. Returned to the LCB calculation with the real formula and worked it in four small steps (shared radicand, square root, subtract, compare), including a caution about comparing negative numbers.
+
+Pending checkpoint: t = 10, A n=5 avg 0.32 (LCB given as −0.5111), B n=4 avg 0.45. Compute B's bonus sqrt(3 × 2.3026 / 8) ≈ 0.9292, B's LCB ≈ −0.4792, and choose A. No answer yet. Keep steps small and labelled; the learner responds well to short concrete checks and to symbols being defined before use.

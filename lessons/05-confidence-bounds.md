@@ -87,3 +87,8 @@ Reference answers: bonus ≈ 0.9465; B's LCB ≈ −0.4665; A has the smaller bo
 ## Progress
 
 The learner correctly read the index rule and answered A under the simplified version. With the course formula now in place, the arithmetic should be rechecked. Do not claim the LCB theorem or its proof has been learned.
+
+
+## Checkpoint revisited with the course formula
+
+Both arms are played 3 times. At t = 6, ln 6 ≈ 1.7918, so 3 ln 6 = 5.3753 and 5.3753 / 6 ≈ 0.8959; the square root is ≈ 0.9465. A's LCB is 0.30 − 0.9465 = −0.6465; B's is 0.48 − 0.9465 = −0.4665. The rule plays A, the smaller bound. Worked through in chat after the notation pause; see [Lesson 06](06-reading-the-notation.md).

@@ -214,3 +214,45 @@ For the best arm, Δ = 0. A large Δ means the arm is clearly worse; a small Δ 
 (c) Which grows faster as t increases, t or ln t? Reference: t; ln t grows very slowly.
 
 No learner response yet.
+
+## Second set of checks answered — all correct
+
+1. Σ_{t=1}^{3} ℓ_{t,B} = 0.4 + 0.3 + 0.2 = **0.9**. Correct.
+2. Δ(B) = μ(B) − μ(A) = 0.5 − 0.2 = **0.3**, since A is the better arm. Correct.
+3. **t** grows faster than ln t. Correct, with the right reason.
+
+The notation pause can be considered complete at the level of *reading*: arms, placeholders, subscripts, hats, Σ, min/argmin, Δ, √ and ln are now usable. This is reading comprehension, not yet fluency; expect to look symbols up again.
+
+## Returning to the LCB calculation with the real formula
+
+At round t = 6, suppose both arms have been played 3 times: A's observed average loss is 0.30, B's is 0.48.
+
+The course formula is LCB_t(a) = μ̂_{t−1}(a) − sqrt(3 ln t / (2 N_{t−1}(a))).
+
+**Step 1: the shared expression inside the square root.**
+
+- ln 6 ≈ 1.7918
+- 3 × 1.7918 = 5.3753
+- 2 × N = 2 × 3 = 6
+- 5.3753 / 6 ≈ 0.8959
+
+**Step 2: apply the square root.** sqrt(0.8959) ≈ 0.9465. This is the bonus for any arm played 3 times at t = 6.
+
+**Step 3: subtract from each average.**
+
+- A: 0.30 − 0.9465 = **−0.6465**
+- B: 0.48 − 0.9465 = **−0.4665**
+
+**Step 4: choose the smaller bound.** −0.6465 is smaller than −0.4665, so the rule plays **A**.
+
+A useful check on the sign: on the number line, −0.6465 lies to the left of −0.4665. For negative numbers, the one with the larger magnitude is smaller. This is a common place to slip when comparing LCB values.
+
+## Next checkpoint
+
+At round t = 10, A has been played 5 times with average loss 0.32; B has been played 4 times with average loss 0.45. Use ln 10 ≈ 2.3026.
+
+- A's LCB is 0.32 − 0.8311 = −0.5111.
+- Compute B's bonus sqrt(3 × 2.3026 / (2 × 4)) and then B's LCB.
+- Which arm has the smaller LCB?
+
+Reference: 3 × 2.3026 = 6.9078; divided by 8 is 0.8635; square root ≈ 0.9292; B's LCB ≈ 0.45 − 0.9292 = −0.4792. A's −0.5111 is smaller, so A is played. No learner answer yet.
