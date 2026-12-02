@@ -14,15 +14,17 @@ These are permanent lesson notes, not just chat summaries. Read in order, or use
 
 | [04](04-explore-then-commit.md) | Explore-then-commit: a complete strategy | *Online Learning Setup and Stochastic Bandits*, PDF pp. 13–16 | Worked example complete; exploration trade-off explained by learner |
 
+| [06](06-reading-the-notation.md) | How to read the notation: arms, variables, subscripts, min/argmin, √ and ln | Vocabulary for *Online Learning Setup and Stochastic Bandits*, pp. 5, 13–17 | Written as a pause for notation; checks pending |
+
 | [05](05-confidence-bounds.md) | Confidence bounds: the LCB algorithm | *Online Learning Setup and Stochastic Bandits*, PDF p. 17 | Written with the slide formula; arithmetic checkpoint pending |
 
 ## Where we are
 
 - Course materials located on main and copied into this branch.
 - First lesson: an intuitive foundation before algorithms and proofs.
-- Current topic: Lesson 05, confidence bounds (LCB on losses).
+- Current topic: Lesson 06, reading the notation (paused the algorithms to teach the symbols).
 - Demonstrated: expectation and loss conversions, realized regret calculations, reading the regret formula, exploration motivation, the exploration cost/benefit trade-off.
-- Current continuation: the actual LCB formula from PDF p. 17, after replacing an earlier simplified bonus; arithmetic checkpoint pending.
+- Current continuation: vocabulary for the formulas in Lessons 03–05; comprehension checks pending before returning to LCB arithmetic.
 - [Teaching handover](../HANDOVER.md): preferences, demonstrated understanding, and continuation instructions.
 - Later topics: see the roadmap. Not yet written or marked as learned.
 

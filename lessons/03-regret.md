@@ -4,6 +4,9 @@
 
 **Source:** `Online Learning Setup and Stochastic Bandits.pdf`, PDF p. 5, defines regret relative to the best fixed action in hindsight. This is an original numerical teaching example. No probability calculations are needed yet.
 
+> **Notation help:** if symbols like `a`, `A_t`, Σ or min are unfamiliar, read [Lesson 06 — How to read the notation](06-reading-the-notation.md) first, then return here.
+
+
 ## Why total loss alone is not enough
 
 A loss total tells us what happened to us, but not whether another available choice would have done better. Regret compares our total with a specified benchmark.

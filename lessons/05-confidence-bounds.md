@@ -4,6 +4,9 @@
 
 **Source:** `Online Learning Setup and Stochastic Bandits.pdf`, PDF p. 17, gives the Lower Confidence Bound (LCB) algorithm for losses and the corresponding theorem. The formula and the first table below follow that slide.
 
+> **Notation help:** `a`, `A_t`, `N_{t-1}(a)`, `arg min`, `√` and `ln` are all explained in [Lesson 06 — How to read the notation](06-reading-the-notation.md).
+
+
 ## Correction to the first version of this lesson
 
 An earlier version of this note used a made-up bonus, `0.6 / sqrt(n)`, and explicitly said it was not the course's formula. That scaffolding helped with the intuition, but it produced numerical answers that do **not** appear in the course. For a course the learner is examined on, a simplified formula is only safe if it is clearly labelled, used for intuition alone, and replaced by the real formula before any arithmetic is practised. This lesson now uses the slide's formula throughout.

@@ -4,6 +4,9 @@
 
 **Source:** `Online Learning Setup and Stochastic Bandits.pdf`, PDF pp. 13–16 (explore-then-commit). This is an original numerical teaching example with an explicit loss table.
 
+> **Notation help:** terms like *arm* and symbols like Δ are defined in [Lesson 06 — How to read the notation](06-reading-the-notation.md).
+
+
 ## Why go back to a strategy
 
 You now have the vocabulary to judge a sequence of decisions: loss, total loss, the best fixed action in hindsight, regret, and the notation for these. The next natural question is: **what procedure would actually make choices?**
