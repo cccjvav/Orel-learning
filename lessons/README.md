@@ -12,7 +12,7 @@ These are permanent lesson notes, not just chat summaries. Read in order, or use
 
 | [03](03-regret.md) | Regret and the best fixed action in hindsight | *Online Learning Setup and Stochastic Bandits*, PDF pp. 3–5 | Regret calculations and the course formula demonstrated; observability and changing benchmarks discussed |
 
-| [04](04-explore-then-commit.md) | Explore-then-commit: a complete strategy | *Online Learning Setup and Stochastic Bandits*, PDF pp. 13–16 | Written; worked example checkpoint pending |
+| [04](04-explore-then-commit.md) | Explore-then-commit: a complete strategy | *Online Learning Setup and Stochastic Bandits*, PDF pp. 13–16 | Worked example complete; arithmetic near miss corrected; conceptual point pending |
 
 ## Where we are
 

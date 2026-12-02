@@ -110,3 +110,21 @@ Using the table above, suppose we decide to commit to B. Add B's six losses in r
 3. Best fixed total is 2.6. What is the regret?
 
 Reference answers: 1.5; 3.0; 0.4. No learner response yet. The conceptual point to check separately is why a wrong commitment can happen even though the procedure followed its own rule correctly.
+
+## Checkpoint attempt and correction
+
+The learner gave commitment total 1.4, overall total 2.9, regret 0.3. The procedure was correct (adding the six committed losses, adding exploration, subtracting 2.6), but the committed sum was mis-added by 0.1.
+
+Correct column: B losses on rounds 5–10 are 0.3, 0.2, 0.4, 0.2, 0.1, 0.3. Grouping pairs gives (0.3 + 0.2) + (0.4 + 0.2) + (0.1 + 0.3) = 0.5 + 0.6 + 0.4 = **1.5**. Exploration total is 0.3 + 0.5 + 0.6 + 0.1 = 1.5. Overall total is 3.0. Regret is 3.0 − 2.6 = **0.4**.
+
+The three answers are internally consistent with a committed sum of 1.4, so this is an arithmetic slip rather than a conceptual error. Do not treat it as misunderstanding of ETC or regret, but do not record mastery of the three-part calculation until a correct redo.
+
+## Central interpretation
+
+ETC chose B using two-sample averages: B estimated 0.35 versus A 0.4. The complete table shows A is better overall (2.6 versus 2.8), so the commitment was wrong. The strategy followed its rule yet incurred regret 0.4.
+
+This is not a contradiction: the algorithm can only use observed feedback, and small samples produce noisy estimates. More exploration would give better estimates but would spend more rounds on the worse action during exploration.
+
+## Follow-up checkpoint
+
+Suppose we increased exploration to m = 5 per action with the same loss table, so rounds 1–10 are all exploration and there are no committed rounds. Ask the learner to work out what the procedure would do using the five A observations (rounds 1–5) and the five B observations (rounds 6–10), or ask conceptually what increasing m costs and gains. Prefer the conceptual version if the arithmetic slip suggests fatigue. No learner response yet.
