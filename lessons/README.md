@@ -12,15 +12,17 @@ These are permanent lesson notes, not just chat summaries. Read in order, or use
 
 | [03](03-regret.md) | Regret and the best fixed action in hindsight | *Online Learning Setup and Stochastic Bandits*, PDF pp. 3–5 | Regret calculations and the course formula demonstrated; observability and changing benchmarks discussed |
 
-| [04](04-explore-then-commit.md) | Explore-then-commit: a complete strategy | *Online Learning Setup and Stochastic Bandits*, PDF pp. 13–16 | Worked example complete; arithmetic near miss corrected; conceptual point pending |
+| [04](04-explore-then-commit.md) | Explore-then-commit: a complete strategy | *Online Learning Setup and Stochastic Bandits*, PDF pp. 13–16 | Worked example complete; exploration trade-off explained by learner |
+
+| [05](05-confidence-bounds.md) | Confidence bounds: letting uncertainty drive exploration | *Online Learning Setup and Stochastic Bandits*, PDF p. 17 | Written; illustrative example checkpoint pending |
 
 ## Where we are
 
 - Course materials located on main and copied into this branch.
 - First lesson: an intuitive foundation before algorithms and proofs.
-- Current topic: Lesson 04, explore-then-commit.
-- Demonstrated: expectation and loss conversions, realized regret calculations, reading the regret formula, exploration motivation.
-- Current continuation: a complete explore-then-commit example and why a confidently wrong commitment can occur; supported calculation pending.
+- Current topic: Lesson 05, confidence bounds (LCB on losses).
+- Demonstrated: expectation and loss conversions, realized regret calculations, reading the regret formula, exploration motivation, the exploration cost/benefit trade-off.
+- Current continuation: why uncertainty itself can drive exploration, illustrated with a simplified confidence index; arithmetic checkpoint pending.
 - [Teaching handover](../HANDOVER.md): preferences, demonstrated understanding, and continuation instructions.
 - Later topics: see the roadmap. Not yet written or marked as learned.
 

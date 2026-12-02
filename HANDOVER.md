@@ -135,3 +135,10 @@ Notation checkpoint was answered correctly: A_3 = B and loss ℓ_{3,A_3} = 0.2. 
 ### Latest answer: near miss on ETC arithmetic
 
 Learner answered 1.4 / 2.9 / 0.3 for the explore-then-commit checkpoint. Their method was right but the committed B losses 0.3 + 0.2 + 0.4 + 0.2 + 0.1 + 0.3 sum to 1.5, giving overall 3.0 and regret 0.4. All three of their values are consistent with the 0.1 slip, which suggests arithmetic rather than conceptual error. Corrected gently with pair-grouping. Do not mark this calculation as mastered. Next: reinforce the central ETC interpretation (correct rule, wrong commitment due to noisy two-sample estimate), then a conceptual or m = 5 follow-up. Keep pace light; no new algorithm yet.
+
+
+### Latest continuation: Lesson 05, confidence bounds
+
+Learner correctly explained the ETC trade-off: more exploration raises confidence but costs loss, and a wrong commitment is still possible; they were praised and one nuance added (more samples reduce but never eliminate per-run error). Created `lessons/05-confidence-bounds.md`, sourced to PDF p. 17, using a simplified index = average loss − c/√n as a teaching stand-in and explicitly saying it is not the slides' exact formula. Worked example: A has n=4, avg 0.30 → index 0.00; B has n=1, avg 0.55 → index −0.05, so B is chosen despite the worse average because its uncertainty bonus is larger. After a second B observation at avg 0.50, B's index rises to about 0.076 and A becomes preferred again.
+
+Pending checkpoint: B observed a third time with avg 0.48, n=3; bonus 0.6/√3 ≈ 0.346; index ≈ 0.134; rule chooses A (index 0.00). No answer yet. Conceptual target: the shrinking bonus and why uncertainty attracts exploration. Do not present this exact bonus as the course's proven LCB formula, and do not claim the algorithm has been proven optimal here.

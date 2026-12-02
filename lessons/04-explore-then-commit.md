@@ -128,3 +128,13 @@ This is not a contradiction: the algorithm can only use observed feedback, and s
 ## Follow-up checkpoint
 
 Suppose we increased exploration to m = 5 per action with the same loss table, so rounds 1–10 are all exploration and there are no committed rounds. Ask the learner to work out what the procedure would do using the five A observations (rounds 1–5) and the five B observations (rounds 6–10), or ask conceptually what increasing m costs and gains. Prefer the conceptual version if the arithmetic slip suggests fatigue. No learner response yet.
+
+## Checkpoint answered: the exploration trade-off
+
+The learner independently explained that a larger exploration phase increases confidence in the estimates, but costs extra loss during exploration, and that a wrong commitment remains possible afterward. This is the correct trade-off and the correct limit on what exploration guarantees.
+
+Refinement to keep in mind: a wrong commitment is still possible because estimates remain random even with more samples; more exploration reduces the probability or typical size of the error, but does not eliminate it on every realized run. Also, the loss during exploration is not automatic waste: it buys information. The cost is real, but calling it purely “extra loss” can obscure the benefit side of the trade-off.
+
+## Why fixed exploration is not the end of the story
+
+ETC decides the number of exploration rounds in advance and then never revisits the decision. A more adaptive idea: explore an option a lot while very uncertain about it, and stop exploring once its estimate is precise enough. That is the motivation for confidence-bound methods (LCB on losses, UCB on rewards), covered next in Lesson 05.
