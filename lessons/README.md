@@ -14,7 +14,7 @@ These are permanent lesson notes, not just chat summaries. Read in order, or use
 
 | [04](04-explore-then-commit.md) | Explore-then-commit: a complete strategy | *Online Learning Setup and Stochastic Bandits*, PDF pp. 13–16 | Worked example complete; exploration trade-off explained by learner |
 
-| [06](06-reading-the-notation.md) | How to read the notation: arms, variables, subscripts, min/argmin, √ and ln | Vocabulary for *Online Learning Setup and Stochastic Bandits*, pp. 5, 13–17 | Written as a pause for notation; checks pending |
+| [06](06-reading-the-notation.md) | How to read the notation: arms, variables, subscripts, min/argmin, √ and ln | Vocabulary for *Online Learning Setup and Stochastic Bandits*, pp. 5, 13–17 | Written as a pause for notation; first checks answered; Σ, Δ, ln checks pending |
 
 | [05](05-confidence-bounds.md) | Confidence bounds: the LCB algorithm | *Online Learning Setup and Stochastic Bandits*, PDF p. 17 | Written with the slide formula; arithmetic checkpoint pending |
 

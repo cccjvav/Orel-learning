@@ -177,3 +177,40 @@ No learner response yet.
 ## Progress
 
 This lesson was written after the learner said that Lessons 03–05 moved into formulas and terms (arm, a as a variable) too quickly. It is a pause for vocabulary, not a new topic. The learner's understanding of these symbols has not yet been checked.
+
+## Comprehension checks answered
+
+1. argmin of A = 0.30, B = 0.20 is **B**. Correct.
+2. In μ̂(B), the hat marks an estimate and the B names the café. Correct.
+3. N_3(B) after B was played on rounds 1–3 is **3**. Correct, though the learner answered with mild uncertainty.
+4. The learner said "because we have not decided what to do yet." This is close but should be sharpened: at the moment of choosing round t, round t has not been played, so its loss cannot yet be observed. N_{t-1}(a) counts the plays of a in rounds 1 through t−1. The count excludes round t by construction. It is not merely that a decision is pending; it is that the outcome of round t is unavailable when that decision is made.
+
+## Continuing the notation: Σ, Δ, ln and √
+
+**Σ (sigma)** means "add up." In
+
+Σ_{t=1}^{3} ℓ_{t,A_t}
+
+the letter t is the index that changes; the lower and upper marks give its starting and ending values. Written out:
+
+ℓ_{1,A_1} + ℓ_{2,A_2} + ℓ_{3,A_3}.
+
+With choices A, A, B and losses 0.2, 0.6, 0.2, this is 1.0.
+
+**Δ(a) (Delta)** is the gap between an arm's true mean loss and the best arm's true mean loss:
+
+Δ(a) = μ(a) − μ(a*).
+
+For the best arm, Δ = 0. A large Δ means the arm is clearly worse; a small Δ means the arms are hard to tell apart, so many samples are needed. Δ is a property of the true problem; the learner does not normally know it. The two-arm ETC analysis assumes it is known; LCB does not.
+
+**√ (square root)** asks: which nonnegative number times itself gives this? √9 = 3, √100 = 10.
+
+**ln (natural logarithm)** is the inverse question to exponentials: to what power must e ≈ 2.718 be raised to get x? Useful values: ln 10 ≈ 2.303, ln 1,000 ≈ 6.908, ln 1,000,000 ≈ 13.816. The key property is that ln grows very slowly: a thousandfold increase in x adds only about 6.9. This is why LCB's bonus grows slowly with the round number t, and why regret bounds can contain ln T.
+
+## Next checks
+
+(a) Using the three-round table, compute Σ_{t=1}^{3} ℓ_{t,B}. Reference: 0.4 + 0.3 + 0.2 = 0.9.
+(b) If μ(A) = 0.2 and μ(B) = 0.5, what is Δ(B)? Reference: 0.3.
+(c) Which grows faster as t increases, t or ln t? Reference: t; ln t grows very slowly.
+
+No learner response yet.
