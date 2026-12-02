@@ -170,3 +170,11 @@ Continued in chat with Σ (index and limits, worked sum), Δ(a) = μ(a) − μ(a
 All three remaining checks were answered correctly: Σ_{t=1}^3 ℓ_{t,B} = 0.9; Δ(B) = 0.3; t grows faster than ln t. The learner can now *read* the notation, though not yet fluently. Returned to the LCB calculation with the real formula and worked it in four small steps (shared radicand, square root, subtract, compare), including a caution about comparing negative numbers.
 
 Pending checkpoint: t = 10, A n=5 avg 0.32 (LCB given as −0.5111), B n=4 avg 0.45. Compute B's bonus sqrt(3 × 2.3026 / 8) ≈ 0.9292, B's LCB ≈ −0.4792, and choose A. No answer yet. Keep steps small and labelled; the learner responds well to short concrete checks and to symbols being defined before use.
+
+### Learner caught an inconsistency in the LCB example
+
+The learner noticed that (a) the formula uses N_{t−1}, and (b) if the first six rounds' actions are known, the round being decided should be t = 7, so the bonus should use ln 7. Both observations are correct. The worked example "both arms played 3 times at t = 6" was internally inconsistent: six past plays means the decision is for round 7. Corrected in Lessons 05 and 06, with the general check that the play counts must sum to t − 1.
+
+Corrected numbers at t = 7 with both arms n = 3: ln 7 ≈ 1.9459, 3 ln 7 ≈ 5.8377, divided by 6 ≈ 0.9730, square root ≈ 0.9864. A = 0.30 − 0.9864 = −0.6864; B = 0.48 − 0.9864 = −0.5064; choose A. The decision is unchanged because the bonus is equal, but the numbers move. The learner is now checking the setup against the formula, which is exactly the habit to encourage.
+
+The pending t = 10 checkpoint (A n = 5, avg 0.32; B n = 4, avg 0.45) is consistent: 5 + 4 = 9 = t − 1. Keep it.

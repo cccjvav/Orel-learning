@@ -225,27 +225,35 @@ The notation pause can be considered complete at the level of *reading*: arms, p
 
 ## Returning to the LCB calculation with the real formula
 
-At round t = 6, suppose both arms have been played 3 times: A's observed average loss is 0.30, B's is 0.48.
+### Correction: the round index must match the play counts
+
+An earlier draft of this section used "t = 6" while giving each arm 3 plays. That is inconsistent: in an algorithm that plays exactly one arm per round, the total number of past plays must equal t − 1 (or, after the compulsory first round for each arm, whatever the counting convention gives). With 3 + 3 = 6 past plays, the round being decided is **t = 7**, not t = 6.
+
+Consistency check to use every time: **t = (total number of plays already made) + 1.**
+
+So take t = 7 with both arms played 3 times: A's observed average loss is 0.30, B's is 0.48.
 
 The course formula is LCB_t(a) = μ̂_{t−1}(a) − sqrt(3 ln t / (2 N_{t−1}(a))).
 
 **Step 1: the shared expression inside the square root.**
 
-- ln 6 ≈ 1.7918
-- 3 × 1.7918 = 5.3753
+- ln 7 ≈ 1.9459
+- 3 × 1.9459 = 5.8377
 - 2 × N = 2 × 3 = 6
-- 5.3753 / 6 ≈ 0.8959
+- 5.8377 / 6 ≈ 0.9730
 
-**Step 2: apply the square root.** sqrt(0.8959) ≈ 0.9465. This is the bonus for any arm played 3 times at t = 6.
+**Step 2: apply the square root.** sqrt(0.9730) ≈ 0.9864. This is the bonus for any arm played 3 times at t = 7.
 
 **Step 3: subtract from each average.**
 
-- A: 0.30 − 0.9465 = **−0.6465**
-- B: 0.48 − 0.9465 = **−0.4665**
+- A: 0.30 − 0.9864 = **−0.6864**
+- B: 0.48 − 0.9864 = **−0.5064**
 
-**Step 4: choose the smaller bound.** −0.6465 is smaller than −0.4665, so the rule plays **A**.
+**Step 4: choose the smaller bound.** −0.6864 is smaller than −0.5064, so the rule plays **A**.
 
-A useful check on the sign: on the number line, −0.6465 lies to the left of −0.4665. For negative numbers, the one with the larger magnitude is smaller. This is a common place to slip when comparing LCB values.
+A useful check on the sign: on the number line, −0.6864 lies to the left of −0.5064. For negative numbers, the one with the larger magnitude is smaller. This is a common place to slip when comparing LCB values.
+
+Note that the decision itself is unchanged by the correction, because both arms received the same bonus. Only the numerical values move.
 
 ## Next checkpoint
 

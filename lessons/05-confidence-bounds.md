@@ -91,4 +91,9 @@ The learner correctly read the index rule and answered A under the simplified ve
 
 ## Checkpoint revisited with the course formula
 
-Both arms are played 3 times. At t = 6, ln 6 ≈ 1.7918, so 3 ln 6 = 5.3753 and 5.3753 / 6 ≈ 0.8959; the square root is ≈ 0.9465. A's LCB is 0.30 − 0.9465 = −0.6465; B's is 0.48 − 0.9465 = −0.4665. The rule plays A, the smaller bound. Worked through in chat after the notation pause; see [Lesson 06](06-reading-the-notation.md).
+Both arms are played 3 times, so six plays have already happened and the round being decided is t = 7. ln 7 ≈ 1.9459, so 3 ln 7 = 5.8377 and 5.8377 / 6 ≈ 0.9730; the square root is ≈ 0.9864. A's LCB is 0.30 − 0.9864 = −0.6864; B's is 0.48 − 0.9864 = −0.5064. The rule plays A, the smaller bound. (An earlier version of this paragraph used t = 6 with six past plays, which was inconsistent; caught by the learner.) Worked through in chat after the notation pause; see [Lesson 06](06-reading-the-notation.md).
+
+
+## A counting rule worth keeping
+
+If each round plays exactly one arm, then before round t exactly t − 1 plays have occurred. So an example is consistent only if the play counts sum to t − 1. When checking a worked example, add the N values and compare with t − 1 before doing any arithmetic.
