@@ -14,7 +14,7 @@ These are permanent lesson notes, not just chat summaries. Read in order, or use
 
 | [04](04-explore-then-commit.md) | Explore-then-commit: a complete strategy | *Online Learning Setup and Stochastic Bandits*, PDF pp. 13–16 | Worked example complete; exploration trade-off explained by learner |
 
-| [05](05-confidence-bounds.md) | Confidence bounds: letting uncertainty drive exploration | *Online Learning Setup and Stochastic Bandits*, PDF p. 17 | Written; illustrative example checkpoint pending |
+| [05](05-confidence-bounds.md) | Confidence bounds: the LCB algorithm | *Online Learning Setup and Stochastic Bandits*, PDF p. 17 | Written with the slide formula; arithmetic checkpoint pending |
 
 ## Where we are
 
@@ -22,7 +22,7 @@ These are permanent lesson notes, not just chat summaries. Read in order, or use
 - First lesson: an intuitive foundation before algorithms and proofs.
 - Current topic: Lesson 05, confidence bounds (LCB on losses).
 - Demonstrated: expectation and loss conversions, realized regret calculations, reading the regret formula, exploration motivation, the exploration cost/benefit trade-off.
-- Current continuation: why uncertainty itself can drive exploration, illustrated with a simplified confidence index; arithmetic checkpoint pending.
+- Current continuation: the actual LCB formula from PDF p. 17, after replacing an earlier simplified bonus; arithmetic checkpoint pending.
 - [Teaching handover](../HANDOVER.md): preferences, demonstrated understanding, and continuation instructions.
 - Later topics: see the roadmap. Not yet written or marked as learned.
 

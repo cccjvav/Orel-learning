@@ -1,77 +1,86 @@
-# Lesson 05 — Let uncertainty decide when to explore
+# Lesson 05 — Confidence bounds: the course's actual LCB rule
 
 [Lesson index](README.md) · [Previous lesson](04-explore-then-commit.md)
 
-**Source:** `Online Learning Setup and Stochastic Bandits.pdf`, PDF p. 17 (LCB on losses, UCB on rewards). The numerical bonus rule below is a simplified teaching stand-in, not the exact formula from the slides.
+**Source:** `Online Learning Setup and Stochastic Bandits.pdf`, PDF p. 17, gives the Lower Confidence Bound (LCB) algorithm for losses and the corresponding theorem. The formula and the first table below follow that slide.
 
-## The limitation of explore-then-commit
+## Correction to the first version of this lesson
 
-ETC fixes m before it sees anything, explores exactly m times per action, and then commits forever. Two consequences:
+An earlier version of this note used a made-up bonus, `0.6 / sqrt(n)`, and explicitly said it was not the course's formula. That scaffolding helped with the intuition, but it produced numerical answers that do **not** appear in the course. For a course the learner is examined on, a simplified formula is only safe if it is clearly labelled, used for intuition alone, and replaced by the real formula before any arithmetic is practised. This lesson now uses the slide's formula throughout.
 
-- If one action is clearly bad after a few tries, ETC still keeps trying it until its quota is used.
-- If one action is still very uncertain when the quota ends, ETC commits anyway.
+## The slide's LCB rule
 
-A natural improvement: **let the amount of exploration depend on how uncertain we still are.**
+For each arm a and round t, with N_{t-1}(a) the number of times a has been played before round t:
 
-## The idea of a confidence bound
+LCB_t(a) = μ̂_{t-1}(a) − sqrt( 3 ln t / (2 N_{t-1}(a)) )
 
-We observe a sample average loss for each action. That average is an estimate. The true typical loss could reasonably be somewhat lower or higher.
+- μ̂_{t-1}(a): the observed **average loss** of arm a so far.
+- N_{t-1}(a): how many times a has been played so far.
+- ln t: the natural logarithm of the current round number.
+- sqrt(...): square root.
 
-A **confidence bound** is an optimistic edge of that plausible range:
+Algorithm, exactly as on the slide:
 
-- For **losses**, we care about the lower edge: how good could this action plausibly be?
-- For **rewards**, we care about the upper edge: how good could this action plausibly be?
+1. Play each arm once.
+2. For t = K+1, K+2, ...: play A_t = arg min_a LCB_t(a).
 
-Less data means a wider plausible range, so the optimistic edge reaches further. More data narrows the range.
+The subtraction makes the bound **optimistic**: a smaller-than-plausible average loss. The bonus term grows with ln t and shrinks with more observations, so an arm that has been played only a few times looks more promising than its raw average suggests. This is the "optimism in the face of uncertainty" idea.
 
-Define a simple **index** for each action:
+The slide also proves: with high probability, LCB_t(a) ≤ μ(a) for all t. It states the regret bound
 
-index = observed average loss − bonus
+R̄_T ≤ 6 Σ_{a: Δ_a > 0} ln T / Δ_a + (1 + π²/3) Σ_a Δ(a),
 
-The bonus shrinks as the number of observations n grows. A simple teaching stand-in is bonus = c / √n for some constant c. The course's actual method uses a specific formula derived from its assumptions; the shape of the idea is what matters here.
+and notes that the method needs **neither knowledge of T nor of Δ** and works for **any number of arms K**. We are not proving the theorem here.
 
-Then the rule is:
+## Worked example using the course formula
 
-> **Choose the action with the smallest index.**
+Two arms, losses in [0, 1]. Both are played once first: A observes 0.30, B observes 0.40. Then A is played twice more, with observed losses 0.30 and 0.30, so A's average is 0.30 over n = 3.
 
-An action with a good average gets a low index. An underexplored action gets a large bonus, which lowers its index and makes it attractive. **Uncertainty itself is what earns an action another try.**
+At round t = 5:
 
-## Worked illustration
+- A: LCB = 0.30 − sqrt(3 ln 5 / (2 × 3)) = 0.30 − sqrt(4.8283 / 6) = 0.30 − 0.8971 = **−0.5971**
+- B: LCB = 0.40 − sqrt(3 ln 5 / (2 × 1)) = 0.40 − sqrt(4.8283 / 2) = 0.40 − 1.5538 = **−1.1538**
 
-Constant c = 0.6, bonus = 0.6 / √n.
+B has the smaller LCB, so the rule plays **B**. It does so despite A's better average, because B has been seen only once. Uncertainty is treated as possibility.
 
-| Action | Times observed n | Observed average loss | Bonus 0.6/√n | Index |
-| --- | ---: | ---: | ---: | ---: |
-| A | 4 | 0.30 | 0.6/2 = 0.30 | 0.00 |
-| B | 1 | 0.55 | 0.6/1 = 0.60 | −0.05 |
+Suppose round 5 plays B and B's loss is 0.70. B now has two observations, 0.40 and 0.70, so its average is 0.55 and n = 2. At t = 6:
 
-A has the better observed average (0.30 versus 0.55). Yet B has the **smaller index** (−0.05 < 0.00), so this rule chooses **B**.
+- A: 0.30 − sqrt(3 ln 6 / (2 × 3)) = 0.30 − sqrt(5.3753 / 6) = 0.30 − 0.9465 = **−0.6465**
+- B: 0.55 − sqrt(3 ln 6 / (2 × 2)) = 0.55 − sqrt(5.3753 / 4) = 0.55 − 1.1592 = **−0.6092**
 
-Why? We have only one observation of B. Its true loss might be much better than 0.55 suggests, and the rule gives it credit for that possibility.
+Now A has the smaller LCB, so the rule plays **A**. The exploration corrected itself: B received attention while uncertain, and its weaker evidence removed the reason to keep exploring it.
 
-Suppose we then observe B again, and the new sample average becomes 0.50 with n = 2. The bonus falls to 0.6/√2 ≈ 0.424, so B's index becomes 0.50 − 0.424 ≈ 0.076. Now A's index 0.00 is smaller, and the rule switches back to A.
+## Why the bonus has this shape (intuition only)
 
-The exploration was self-correcting: B was tried because it was uncertain, and once the evidence was less encouraging, the rule stopped favouring it.
+Averaging n independent observations typically reduces the error of an estimate like 1/sqrt(n). The log term is there so that the bound remains valid at every round simultaneously, not just at one chosen round; to be confident at all times, the width must expand slowly as t grows. The constant 3/2 comes from the specific concentration argument used in the course. The exact derivation belongs to the proof, not to this lesson.
 
-## Why this can reduce regret
+## LCB for losses, UCB for rewards
 
-ETC might waste pulls on an action that is already clearly poor, or commit too early on a noisy estimate. A confidence-bound rule spends pulls where information is scarce and stops rewarding an action once its index is no longer competitive.
+The same idea appears in the course in two orientations:
 
-That is the qualitative reason these methods achieve better regret behaviour under stochastic assumptions. The quantitative guarantee requires the specific bonus formula and a proof; we are not proving it here.
+- **Losses:** subtract the bonus, then choose the **smallest** lower confidence bound.
+- **Rewards:** add the bonus, then choose the **largest** upper confidence bound.
 
-## What could go wrong
+These are the same policy after converting losses to rewards, which is exactly the reward/loss conversion from Lesson 02.
 
-- The bound is only as good as its assumptions. With adversarial losses, "plausible range" reasoning can fail.
-- Bonus too large: the rule explores for too long.
-- Bonus too small: the rule commits too early, like ETC with tiny m.
-- The index compares plausible best cases, so an action is abandoned only when even its optimistic case is worse than the alternative.
+## What this fixes compared with explore-then-commit
+
+- No fixed quota: an arm that is clearly bad can be dropped early.
+- No arbitrary stopping point: exploration continues only while some arm's optimistic case is still competitive.
+- No need to know T or Δ, unlike the two-arm explore-then-commit analysis on PDF pp. 13–16.
+
+It still assumes a stochastic bandit: each arm's losses come from a fixed distribution. Under adversarial losses the confidence interpretation does not hold.
 
 ## Supported checkpoint
 
-Using the same table, suppose B is observed a third time and its average loss becomes 0.48, with n = 3.
+Using the course formula, suppose at t = 6 that B has been played 3 times with observed loss average 0.48, while A remains at n = 3 with average 0.30.
 
-1. What is B's bonus, using 0.6/√n? (√3 ≈ 1.732)
-2. What is B's index?
-3. Compared with A's index of 0.00, which action would the rule choose?
+1. Compute B's bonus, sqrt(3 ln 6 / (2 × 3)) ≈ 0.9465.
+2. Compute B's LCB: 0.48 − 0.9465.
+3. Compare with A's LCB of 0.30 − 0.9465 = −0.6465. Which arm is played?
 
-Reference answers: about 0.346; about 0.134; A. No learner response yet. The conceptual point to check is why the bonus shrinks and why uncertainty attracts exploration.
+Reference answers: bonus ≈ 0.9465; B's LCB ≈ −0.4665; A has the smaller bound, so A is played. No learner response yet. An earlier version of this checkpoint used the simplified bonus and gave 0.346 and ≈ 0.134; those numbers are superseded. The learner's conclusion A was nonetheless correct.
+
+## Progress
+
+The learner correctly read the index rule and answered A under the simplified version. With the course formula now in place, the arithmetic should be rechecked. Do not claim the LCB theorem or its proof has been learned.

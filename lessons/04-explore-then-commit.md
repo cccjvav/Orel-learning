@@ -138,3 +138,22 @@ Refinement to keep in mind: a wrong commitment is still possible because estimat
 ## Why fixed exploration is not the end of the story
 
 ETC decides the number of exploration rounds in advance and then never revisits the decision. A more adaptive idea: explore an option a lot while very uncertain about it, and stop exploring once its estimate is precise enough. That is the motivation for confidence-bound methods (LCB on losses, UCB on rewards), covered next in Lesson 05.
+
+## The precise version on the slides
+
+The generic description above (explore each action m times, then commit) has the same shape as the slides' version, but the slides make stronger assumptions and choose m in a particular way.
+
+Source: `Online Learning Setup and Stochastic Bandits.pdf`, PDF pp. 13–16.
+
+- Setting: two actions only, bandit feedback, T known, and the gap Δ known in advance.
+- Exploration: split 50/50 for εT rounds.
+- Exploitation: use the remaining rounds on the empirically better arm.
+- Analysis: draw a separation line at (μ(a*) + μ(a))/2 and bound the probability that the empirical means land on the wrong side.
+- With a Hoeffding bound, the confusion probability is δ(ε) ≤ 2 exp(−εTΔ²/4).
+- Minimizing the resulting regret bound gives ε* = 4 ln(TΔ²) / (TΔ²).
+- Consequence: it takes on the order of ln(TΔ²)/Δ² exploration rounds to identify the best arm, and the resulting regret is of order ln(T)/Δ.
+
+Two implications worth remembering:
+
+- **A very small gap Δ makes the problem harder**, because distinguishing near-equal arms requires far more samples; the regret bound grows like 1/Δ, and exploration needs roughly 1/Δ² samples.
+- The method needs to know T and Δ, and the two-action analysis does not extend straightforwardly to more arms. These limitations motivate the LCB algorithm on PDF p. 17.
